@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>She Can Foundation Form</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #6a11cb;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #6a11cb;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #6a11cb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4b0fa3;
+    }
+
+    #successMessage {
+      display: none;
+      margin-top: 18px;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+
+    .admin-panel {
+      display: none;
+      margin-top: 25px;
+      background: #f4f4ff;
+      padding: 18px;
+      border-radius: 10px;
+    }
+
+    .admin-panel h2 {
+      color: #6a11cb;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .admin-panel p {
+      margin: 8px 0;
+      color: #222;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>She Can Foundation</h1>
+    <p class="subtitle">Full Stack Development Internship Task</p>
+
+    <form id="contactForm">
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label>Message</label>
+      <textarea id="message" rows="5" placeholder="Enter your message" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="successMessage">Form Submitted Successfully</p>
+
+    <div class="admin-panel" id="adminPanel">
+      <h2>Admin Panel</h2>
+      <p><strong>Name:</strong> <span id="showName"></span></p>
+      <p><strong>Email:</strong> <span id="showEmail"></span></p>
+      <p><strong>Message:</strong> <span id="showMessage"></span></p>
+    </div>
+  </div>
+
+  <script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  push
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAZ7pLpF73QPN3FTkc4j5dFdXtcVLUCc3A",
+  authDomain: "shecanfoundation.firebaseapp.com",
+  databaseURL: "https://shecanfoundation-default-rtdb.firebaseio.com",
+  projectId: "shecanfoundation",
+  storageBucket: "shecanfoundation.firebasestorage.app",
+  messagingSenderId: "1055770137879",
+  appId: "1:1055770137879:web:b02366d6315b3ff71ed352",
+  measurementId: "G-8ED46HL3RQ"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function(event){
+
+  event.preventDefault();
+
+  let name = document.getElementById("name").value;
+
+  let email = document.getElementById("email").value;
+
+  let message = document.getElementById("message").value;
+
+  push(ref(db, "messages"), {
+
+    name:name,
+    email:email,
+    message:message
+
+  });
+
+  document.getElementById("successMessage").style.display = "block";
+
+  form.reset();
+
+});
+
+</script>
+
+</body>
+</html>
